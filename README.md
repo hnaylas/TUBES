@@ -8,9 +8,9 @@ Tugas Besar Mata Kuliah **Analisis Kompleksitas Algoritma (AKA)** — Semester G
 Membandingkan efisiensi algoritma **iteratif** dan **rekursif** dalam menghitung total harga belanjaan (`sum(harga[i] * qty[i])`) berdasarkan kompleksitas waktu teoritis ($\Theta(n)$), kompleksitas ruang ($O(1)$ vs $O(n)$), serta pengujian *running time* pada berbagai ukuran input ($n$).
 
 ## Anggota Kelompok
-- *(Isi Nama - NIM)*
-- *(Isi Nama - NIM)*
-- *(Isi Nama - NIM)*
+- *Boy Rohtuah Tumanggor (108102500004)*
+- *Hana Nayla Syakura (108102500005)*
+- *Juan Kerhil Waso Hasi (108102500014)*
 
 ## Struktur Proyek
 ```text
