@@ -9,10 +9,13 @@ Alur program:
 """
 
 import csv
+import os
 import random
 import sys
 import threading
 import time
+
+RESULTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 
 BATAS_REKURSIF = 200_000   # disesuaikan otomatis di siapkan_stack()
 
@@ -332,19 +335,25 @@ def kesimpulan(data):
         v = [d[k] * 1000 / d["n"] for d in besar if d[k] is not None]
         if len(v) >= 2:
             print(f"  2. [{nama}] waktu per barang ~ {min(v):.0f}-{max(v):.0f} ns "
+                  f"(hampir konstan) -> pertumbuhan LINEAR, Theta(n)." if nama == "Iteratif"
+                  else f"     [{nama}] waktu per barang ~ {min(v):.0f}-{max(v):.0f} ns "
                   f"(hampir konstan) -> pertumbuhan LINEAR, Theta(n).")
     print("  3. Kedua algoritma sama-sama Theta(n): n naik 10x -> waktu naik ~10x.")
     print("     Beda kecepatan hanya konstanta, bukan beda kelas kompleksitas.")
     print("  4. Memori: iteratif O(1), rekursif O(n) karena menumpuk n pemanggilan di call stack.")
+    print("  5. Best & Worst Case: keduanya tetap Theta(n) karena seluruh n barang harus dijumlahkan (n=0 -> Theta(1)).")
 
 
 def simpan(data):
-    with open("hasil_running_time.csv", "w", newline="") as f:
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    csv_path = os.path.join(RESULTS_DIR, "hasil_running_time.csv")
+    png_path = os.path.join(RESULTS_DIR, "grafik_running_time.png")
+    with open(csv_path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["n", "iteratif_us", "rekursif_us"])
         for d in data:
             w.writerow([d["n"], d["iter"], d["rek"]])
-    print("\nFile tersimpan: hasil_running_time.csv")
+    print(f"\nFile tersimpan: {csv_path}")
     try:
         import matplotlib
         matplotlib.use("Agg")
@@ -364,9 +373,9 @@ def simpan(data):
         a.grid(alpha=0.3)
         a.legend()
     plt.tight_layout()
-    plt.savefig("grafik_running_time.png", dpi=150)
+    plt.savefig(png_path, dpi=150)
     plt.close()
-    print("File tersimpan: grafik_running_time.png")
+    print(f"File tersimpan: {png_path}")
 
 
 def menu_uji():
